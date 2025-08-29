@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import { Globe, Menu, Shield, X } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Shield, Globe } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();

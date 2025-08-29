@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { Bell, CheckCircle, FileText, HelpCircle, LayoutDashboard, LogOut, Menu, Shield, User as UserIcon } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, LayoutDashboard, Bell, FileText, CheckCircle, HelpCircle, LogOut, User as UserIcon, Menu, Droplet, Wheat, Recycle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 const FarmerDashboard: React.FC = () => {
@@ -1084,4 +1084,3 @@ const FeedCostCorrelation: React.FC = () => {
     </svg>
   );
 };
-

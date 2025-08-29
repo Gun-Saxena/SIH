@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { Globe, Menu, User, X } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Shield, Globe, User } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import logo from '../assets/logo.png';
 import { useAuth } from '../contexts/AuthContext';
-
+import { useLanguage } from '../contexts/LanguageContext';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -27,13 +27,15 @@ const Header = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 group">
-            <div className="bg-gradient-to-br from-teal-600 to-blue-600 p-2 rounded-lg group-hover:scale-105 transition-transform">
-              <Shield className="h-6 w-6 text-white" />
-            </div>
-            <span className="font-bold text-xl text-gray-800">
-              Farm Rakshaa
-            </span>
-          </Link>
+  <img
+    src={logo}
+    alt="Farm Rakshaa Logo"
+    className="h-10 w-auto group-hover:scale-105 transition-transform"
+  />
+  <span className="font-bold text-xl text-gray-800">
+    Farm Rakshaa
+  </span>
+</Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
