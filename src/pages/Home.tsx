@@ -1,10 +1,22 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Shield, BookOpen, AlertTriangle, Users, CheckCircle2, Award } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 
 const Home = () => {
   const { t } = useLanguage();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  // Redirect users based on their role
+  useEffect(() => {
+    if (user?.role === 'vet') {
+      navigate('/vet');
+    } else if (user?.role === 'farmer') {
+      navigate('/farmer');
+    }
+  }, [user, navigate]);
 
   const features = [
     {

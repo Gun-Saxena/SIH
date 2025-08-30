@@ -1,4 +1,6 @@
-const errorHandler = (err, req, res, next) => {
+// middleware/errorHandler.js
+
+export const errorHandler = (err, req, res, next) => {
   console.error(err.stack);
 
   let error = { ...err };
@@ -44,5 +46,3 @@ const errorHandler = (err, req, res, next) => {
     error: error.message || 'Server Error',
   });
 };
-
-module.exports = { errorHandler };

@@ -1,7 +1,14 @@
-const express = require('express');
-const { check } = require('express-validator');
-const { register, login, logout, getUserProfile, updateFarmData } = require('../controllers/authController');
-const { protect } = require('../middleware/authMiddleware');
+// routes/auth.js
+import express from 'express';
+import { check } from 'express-validator';
+import {
+  register,
+  login,
+  logout,
+  getUserProfile,
+  updateFarmData
+} from '../controllers/authController.js';
+import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -18,6 +25,7 @@ router.post(
     check('aadhaarNumber', 'Please provide a valid 12-digit Aadhaar number').matches(/^[2-9]{1}[0-9]{3}[0-9]{4}[0-9]{4}$/),
     check('village', 'Please include your village name').not().isEmpty(),
     check('password', 'Please enter a password with 6 or more characters').isLength({ min: 6 }),
+    check('role', 'Please select a valid role').isIn(['farmer', 'vet']),
   ],
   register
 );
@@ -37,7 +45,7 @@ router.post(
 // @route   POST /api/auth/logout
 // @desc    Logout user / clear cookie
 // @access  Private
-router.post('/logout', logout);
+router.post('/logout', protect, logout);
 
 // @route   GET /api/auth/profile
 // @desc    Get user profile
@@ -49,4 +57,5 @@ router.get('/profile', protect, getUserProfile);
 // @access  Private
 router.put('/farm-data', protect, updateFarmData);
 
-module.exports = router;
+// ✅ Export as default for ESM
+export default router;

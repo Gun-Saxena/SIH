@@ -7,6 +7,8 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import AdminDashboard from './pages/AdminDashboard';
 import FarmerDashboard from './pages/FarmerDashboard';
+import VetDashboard from './pages/VetDashboard';
+import VetRegistration from './pages/VetRegistration';
 import Faqs from './pages/Faqs';
 import Feedback from './pages/Feedback';
 import Alerts from './pages/Alerts';
@@ -20,6 +22,7 @@ import Signup from './pages/Signup';
 import Training from './pages/Training';
 import UserProfile from './pages/UserProfile';
 import FarmData from './pages/FarmData';
+import Chatbot from './components/Chatbot'; // ✅ import chatbot
 
 // Protected Route component
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -48,13 +51,16 @@ const queryClient = new QueryClient({
 function App() {
   const location = useLocation();
   const isFarmer = location.pathname === '/farmer';
+  const isVet = location.pathname === '/vet';
+  const hideChatbot = ['/login', '/signup'].includes(location.pathname) || isFarmer || isVet;
+
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <AuthProvider>
           <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
-            {/* Hide global header/footer on farmer dashboard */}
-            {!isFarmer && <Header />}
+            {/* Hide global header/footer on farmer and vet dashboards */}
+            {!isFarmer && !isVet && <Header />}
             <main>
               <Routes>
                 <Route
@@ -146,6 +152,14 @@ function App() {
                   }
                 />
                 <Route
+                  path="/vet"
+                  element={
+                    <ProtectedRoute>
+                      <VetDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="/profile"
                   element={
                     <ProtectedRoute>
@@ -163,10 +177,14 @@ function App() {
                 />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
+                <Route path="/vet-registration" element={<VetRegistration />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>
-            {!isFarmer && <Footer />}
+            {!isFarmer && !isVet && <Footer />}
+
+            {/* ✅ Chatbot appears everywhere except farmer/login/signup */}
+            {!hideChatbot && <Chatbot />}
           </div>
         </AuthProvider>
       </LanguageProvider>

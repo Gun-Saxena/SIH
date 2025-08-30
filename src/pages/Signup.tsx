@@ -12,12 +12,13 @@ const Signup = () => {
     aadhaarNumber: '',
     village: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
+    role: 'farmer', // 👈 default role
   });
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
@@ -26,8 +27,17 @@ const Signup = () => {
     e.preventDefault();
     setError('');
 
-    // Basic validation
-    if (!formData.name || !formData.email || !formData.phone || !formData.address || !formData.aadhaarNumber || !formData.village || !formData.password || !formData.confirmPassword) {
+    // Validation
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.phone ||
+      !formData.address ||
+      !formData.aadhaarNumber ||
+      !formData.village ||
+      !formData.password ||
+      !formData.confirmPassword
+    ) {
       setError('Please fill in all required fields');
       return;
     }
@@ -49,8 +59,8 @@ const Signup = () => {
     }
 
     try {
-      const { name, email, phone, address, aadhaarNumber, village, password } = formData;
-      await authAPI.register({ name, email, phone, address, aadhaarNumber, village, password });
+      const { name, email, phone, address, aadhaarNumber, village, password, role } = formData;
+      await authAPI.register({ name, email, phone, address, aadhaarNumber, village, password, role }); // 👈 include role
       navigate('/', { state: { success: 'Registration successful' } });
     } catch (err: any) {
       console.error('Registration error:', err);
@@ -137,6 +147,18 @@ const Signup = () => {
             onChange={handleChange}
             className="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-teal-500 focus:border-teal-500"
           />
+
+          {/* Role Selection */}
+          <select
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            className="block w-full px-3 py-3 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-teal-500 focus:border-teal-500"
+          >
+            <option value="farmer">Farmer</option>
+            <option value="vet">Vet</option>
+          </select>
+
           <input
             type="password"
             name="password"
@@ -153,6 +175,7 @@ const Signup = () => {
             onChange={handleChange}
             className="block w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-teal-500 focus:border-teal-500"
           />
+
           <button
             type="submit"
             className="w-full py-3 px-4 bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500"
@@ -160,6 +183,15 @@ const Signup = () => {
             Create Account
           </button>
         </form>
+
+        <div className="text-center">
+          <p className="text-sm text-gray-600">
+            Are you a veterinarian?{' '}
+            <Link to="/vet-registration" className="font-medium text-teal-600 hover:text-teal-500">
+              Register as Vet
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

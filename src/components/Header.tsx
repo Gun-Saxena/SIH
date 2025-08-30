@@ -65,11 +65,11 @@ const Header = () => {
             </button>
             {isAuthenticated ? (
               <Link
-                to="/farmer"
+                to={user?.role === 'vet' ? '/vet' : '/farmer'}
                 className="flex items-center space-x-2 bg-gradient-to-r from-teal-600 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:shadow-lg transition-all duration-200 hover:scale-105"
               >
                 <User className="h-4 w-4" />
-                <span>{user?.name || 'Farmer'}</span>
+                <span>{user?.name || (user?.role === 'vet' ? 'Vet' : 'Farmer')}</span>
               </Link>
             ) : (
               <Link
@@ -118,12 +118,12 @@ const Header = () => {
                 </button>
                 {isAuthenticated ? (
                   <Link
-                    to="/farmer"
+                    to={user?.role === 'vet' ? '/vet' : '/farmer'}
                     onClick={() => setIsMenuOpen(false)}
                     className="flex items-center space-x-2 bg-gradient-to-r from-teal-600 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium"
                   >
                     <User className="h-4 w-4" />
-                    <span>{user?.name || 'Farmer'}</span>
+                    <span>{user?.name || (user?.role === 'vet' ? 'Vet' : 'Farmer')}</span>
                   </Link>
                 ) : (
                   <Link

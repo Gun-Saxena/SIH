@@ -1,7 +1,7 @@
 {
-  "name": "farm-guardian-backend",
+  "name": "farm-raksha-backend",
   "version": "1.0.0",
-  "description": "Backend for Farm Health Guardian application",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -15,7 +15,8 @@
     "express-validator": "^7.2.1",
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^7.0.3",
-    "morgan": "^1.10.0"
+    "morgan": "^1.10.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"

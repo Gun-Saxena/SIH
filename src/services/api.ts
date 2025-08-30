@@ -72,6 +72,7 @@ export const authAPI = {
     aadhaarNumber: string;
     village: string;
     password: string;
+    role: string;
   }): Promise<{ user: User; token: string }> => {
     const response = await api.post<{ user: User; token: string }>('/auth/register', userData);
     const { user, token } = response.data;

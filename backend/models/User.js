@@ -1,5 +1,6 @@
-const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
+// models/User.js
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -48,22 +49,10 @@ const userSchema = new mongoose.Schema({
       min: [0, 'Total acres cannot be negative']
     },
     livestock: {
-      pigs: {
-        total: { type: Number, default: 0, min: 0 },
-        vaccinated: { type: Number, default: 0, min: 0 }
-      },
-      poultry: {
-        total: { type: Number, default: 0, min: 0 },
-        vaccinated: { type: Number, default: 0, min: 0 }
-      },
-      cattle: {
-        total: { type: Number, default: 0, min: 0 },
-        vaccinated: { type: Number, default: 0, min: 0 }
-      },
-      goats: {
-        total: { type: Number, default: 0, min: 0 },
-        vaccinated: { type: Number, default: 0, min: 0 }
-      }
+      pigs: { total: { type: Number, default: 0, min: 0 }, vaccinated: { type: Number, default: 0, min: 0 } },
+      poultry: { total: { type: Number, default: 0, min: 0 }, vaccinated: { type: Number, default: 0, min: 0 } },
+      cattle: { total: { type: Number, default: 0, min: 0 }, vaccinated: { type: Number, default: 0, min: 0 } },
+      goats: { total: { type: Number, default: 0, min: 0 }, vaccinated: { type: Number, default: 0, min: 0 } }
     }
   },
   password: {
@@ -74,8 +63,8 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['user', 'admin'],
-    default: 'user'
+    enum: ['farmer', 'vet', 'admin'],
+    default: 'farmer'
   },
   createdAt: {
     type: Date,
@@ -101,6 +90,6 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
+// Export as default for ESM
 const User = mongoose.model('User', userSchema);
-
-module.exports = User;
+export default User;
